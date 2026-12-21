@@ -1,11 +1,18 @@
-class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        seen = {}
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> seen;
 
-        for i, num in enumerate(nums):
-            complement = target - num
+        for (int i = 0; i < nums.size(); i++) {
+            int complement = target - nums[i];
 
-            if complement in seen:
-                return [seen[complement], i]
+            if (seen.find(complement) != seen.end()) {
+                return {seen[complement], i};
+            }
 
-            seen[num] = i
+            seen[nums[i]] = i;
+        }
+
+        return {};
+    }
+};
